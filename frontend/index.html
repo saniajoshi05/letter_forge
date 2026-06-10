@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LetterForge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="tagline">AI Cover Letter Generator</p>
+      <h1>LetterForge</h1>
+      <p class="subtitle">
+        Turn a job description into a polished, tailored cover letter in seconds.
+      </p>
+    </section>
+
+    <section class="app-card">
+      <form id="letterForm" class="form-section">
+        <h2>Your Details</h2>
+
+        <label for="name">Full Name</label>
+        <input id="name" type="text" placeholder="Sania Joshi" />
+
+        <label for="jobTitle">Job Title</label>
+        <input id="jobTitle" type="text" placeholder="Software Engineer Intern" />
+
+        <label for="company">Company</label>
+        <input id="company" type="text" placeholder="Google" />
+
+        <label for="skills">Skills / Experience</label>
+        <textarea id="skills" placeholder="Python, JavaScript, AI/ML projects, teamwork"></textarea>
+
+        <label for="jobDescription">Job Description</label>
+        <textarea id="jobDescription" placeholder="Paste the job description here..."></textarea>
+
+        <button type="submit" id="generateBtn">Generate Cover Letter</button>
+      </form>
+
+      <section class="output-section">
+        <div class="output-header">
+          <h2>Generated Letter</h2>
+          <button id="copyBtn" type="button">Copy</button>
+        </div>
+
+        <div id="output" class="output-box">
+          Your generated cover letter will appear here.
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
