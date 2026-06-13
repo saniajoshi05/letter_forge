@@ -3,53 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LetterForge</title>
+
+  <title>LetterForge | Smart Cover Letter Generator</title>
+
   <link rel="stylesheet" href="style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 </head>
+
 <body>
   <main class="page">
-    <section class="hero">
-      <p class="tagline">AI Cover Letter Generator</p>
+    <header class="hero">
+      <p class="eyebrow">Smart Cover Letter Generator</p>
+
       <h1>LetterForge</h1>
+
       <p class="subtitle">
-        Turn a job description into a polished, tailored cover letter in seconds.
+        Create a polished, tailored cover letter using your details and the job description.
       </p>
+    </header>
+
+    <section class="features">
+      <div class="feature-card">
+        <h3>Fast</h3>
+        <p>Generate a structured cover letter in seconds.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Tailored</h3>
+        <p>Uses your skills, target role, company, and job description.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Ready to Use</h3>
+        <p>Copy your finished letter with one click.</p>
+      </div>
     </section>
 
-    <section class="app-card">
-      <form id="letterForm" class="form-section">
-        <h2>Your Details</h2>
+    <section class="workspace">
+      <form id="letterForm" class="form-card">
+        <div class="card-header">
+          <h2>Your Information</h2>
+          <p>Fill in the details below to generate your letter.</p>
+        </div>
 
-        <label for="name">Full Name</label>
-        <input id="name" type="text" placeholder="Sania Joshi" />
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input id="name" type="text" placeholder="John Smith" />
+        </div>
 
-        <label for="jobTitle">Job Title</label>
-        <input id="jobTitle" type="text" placeholder="Software Engineer Intern" />
+        <div class="form-group">
+          <label for="jobTitle">Job Title</label>
+          <input id="jobTitle" type="text" placeholder="Software Engineer" />
+        </div>
 
-        <label for="company">Company</label>
-        <input id="company" type="text" placeholder="Google" />
+        <div class="form-group">
+          <label for="company">Company</label>
+          <input id="company" type="text" placeholder="Google" />
+        </div>
 
-        <label for="skills">Skills / Experience</label>
-        <textarea id="skills" placeholder="Python, JavaScript, AI/ML projects, teamwork"></textarea>
+        <div class="form-group">
+          <label for="skills">Skills and Experience</label>
+          <textarea
+            id="skills"
+            placeholder="Python, JavaScript, AI/ML projects, teamwork, communication..."
+          ></textarea>
+        </div>
 
-        <label for="jobDescription">Job Description</label>
-        <textarea id="jobDescription" placeholder="Paste the job description here..."></textarea>
+        <div class="form-group">
+          <label for="tone">Writing Style</label>
+          <select id="tone">
+            <option value="professional">Professional</option>
+            <option value="friendly">Friendly</option>
+            <option value="confident">Confident</option>
+          </select>
+        </div>
 
-        <button type="submit" id="generateBtn">Generate Cover Letter</button>
+        <div class="form-group">
+          <label for="jobDescription">Job Description</label>
+          <textarea
+            id="jobDescription"
+            placeholder="Paste the job description here..."
+          ></textarea>
+
+          <p id="charCount" class="char-count">0 characters</p>
+        </div>
+
+        <p id="errorMessage" class="error-message"></p>
+
+        <div class="button-row">
+          <button type="submit" id="generateBtn">Generate Cover Letter</button>
+          <button type="button" id="clearBtn" class="secondary-btn">Clear</button>
+        </div>
       </form>
 
-      <section class="output-section">
+      <section class="output-card">
         <div class="output-header">
-          <h2>Generated Letter</h2>
-          <button id="copyBtn" type="button">Copy</button>
+          <div>
+            <h2>Generated Cover Letter</h2>
+            <p>Your final letter will appear here.</p>
+          </div>
+
+          <button id="copyBtn" type="button" class="copy-btn">Copy</button>
         </div>
 
         <div id="output" class="output-box">
-          Your generated cover letter will appear here.
+          Your generated cover letter will appear here after you complete the form.
         </div>
       </section>
     </section>
   </main>
+
+  <div id="toast" class="toast">Copied to clipboard</div>
 
   <script src="script.js"></script>
 </body>
